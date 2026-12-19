@@ -1,0 +1,39 @@
+name: notify
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+    inputs:
+      type:
+        description: 'test | water | day | night'
+        required: false
+        default: 'test'
+permissions:
+  contents: write
+concurrency:
+  group: notify
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick notification
+        id: pick
+        run: node notify/pick.mjs "${{ github.event.inputs.type }}" >> "$GITHUB_OUTPUT"
+      - name: Send
+        if: steps.pick.outputs.type != ''
+        env:
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+        run: |
+          npm install --no-save --no-audit --no-fund web-push@3.6.7
+          node notify/send.mjs "${{ steps.pick.outputs.type }}"
+      - name: Keep the schedule alive
+        if: steps.pick.outputs.keepalive == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +%FT%TZ > notify/keepalive.txt
+          git add notify/keepalive.txt
+          git commit -m "keepalive" && git push

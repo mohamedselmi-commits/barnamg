@@ -1,0 +1,11 @@
+{
+  "tz": "Africa/Cairo",
+  "slots": [
+    { "h": 11, "t": "water" },
+    { "h": 14, "t": "water" },
+    { "h": 17, "t": "day" },
+    { "h": 20, "t": "water" },
+    { "h": 23, "t": "night" }
+  ],
+  "keepalive": { "day": 1, "h": 4 }
+}
