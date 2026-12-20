@@ -3,224 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4fb3e8">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a5b85">
+<meta name="theme-color" content="#FAF8F6">
+<meta name="description" content="AI Coach: your personal training and daily health coach">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="برنامجي">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>برنامج الـ12 أسبوع</title>
+<meta name="apple-mobile-web-app-title" content="AI Coach">
+<title>AI Coach</title>
+<script>(function(){try{var o=JSON.parse(localStorage.getItem('barnamg12_v1')||'{}'),r=document.documentElement;if(o.lang==='en'){r.lang='en';r.dir='ltr'}if(o.theme==='light'||o.theme==='dark')r.setAttribute('data-theme',o.theme)}catch(e){}})()</script>
 <style>
-:root{--sky:#4fb3e8;--topink:#06213a;--bg:#ffffff;--ink:#10223a;--mut:#56677d;--line:#dde6ef;--card:#f2f6fa;--acc:#ff7a1a;--accink:#1b0c00;--fig:#10223a;--prop:#8a9db2;--ok:#138a4b;--p2:#2f8fca;--h1:#ffdcc2;--h2:#ffae73}
-@media (prefers-color-scheme:dark){:root{--sky:#1a5b85;--topink:#eaf5ff;--bg:#0b1726;--ink:#e8f0f9;--mut:#9cb0c6;--line:#1d3147;--card:#12233a;--acc:#ff8a33;--fig:#e8f0f9;--prop:#5e7690;--ok:#2fae6a;--p2:#3f9ad3;--h1:#4d3420;--h2:#94511f}}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",sans-serif;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-h1,h2,h3{line-height:1.2;margin:0 0 6px}h1{font-size:clamp(26px,6vw,36px)}h2{font-size:clamp(20px,4.6vw,26px)}h3{font-size:18px}
-h2[dir=ltr],h3[dir=ltr],p[dir=ltr]{text-align:right}
-p{margin:6px 0}ul,ol{margin:6px 0;padding-inline-start:22px}li{margin:4px 0}
-.wrap{max-width:760px;margin:0 auto;padding-inline:16px}
-.mut{color:var(--mut);font-size:14px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer;text-align:center}
-.btn.acc{background:var(--acc);color:var(--accink)}.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}.btn.wide{width:100%;margin-top:12px}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,label:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input,select{font:inherit;font-size:16px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.row>*{flex:1 1 140px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*CSS*/
 </style>
 </head>
 <body>
-<style>
-.top{background:var(--sky);color:var(--topink);padding:calc(14px + env(safe-area-inset-top,0px)) 0 16px}
-.top p{margin:0;font-weight:700;font-size:15px}
-.top h1{margin:2px 0 0}
-</style>
-<header class="top"><div class="wrap"><p id="sub">Workout · Mobility · Isometrics لمدة 12 أسبوع</p><h1>برنامج الـ12 أسبوع</h1></div></header>
-
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:14px 0}
-@media(min-width:560px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
-canvas.anim{display:block;width:100%;aspect-ratio:24/17;background:var(--card);border-radius:14px;cursor:pointer;touch-action:manipulation}
-.kick{font-size:14px;font-weight:700;color:var(--mut);margin:0}
-.big{font-size:clamp(28px,7vw,40px);font-weight:800;line-height:1.05;display:block;text-align:right}
-.bar{position:relative;height:14px;background:var(--bg);border-radius:99px;margin:10px 0 4px;overflow:hidden}
-.bar i{position:absolute;top:0;bottom:0;inset-inline-start:0;background:var(--acc);border-radius:99px}
-.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
-.habs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.hab{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;text-align:start;padding:8px 12px;cursor:pointer}
-.hab[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
-.wk{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.wk li{background:var(--bg);border-radius:10px;padding:6px 2px;margin:0;text-align:center;font-size:13px;line-height:1.35}
-.wk li b{display:block}
-.wk li.on{background:var(--acc);color:var(--accink)}
-</style>
-<style>
-.wk li{padding:0;background:none;border-radius:0}
-.wkd{width:100%;min-height:66px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.2;padding:5px 1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.wkd b{font-size:12px}.wkd span{font-size:12px;color:var(--mut)}.wkd i{font-style:normal;font-weight:800;font-size:11px}
-.wkd.on{border:2px solid var(--acc)}
-.wkd.ok{background:var(--ok);border-color:var(--ok);color:#fff}.wkd.ok span{color:#e9fff3}
-.wkd.miss i{color:var(--acc)}
-.wkd[aria-pressed=true]{box-shadow:0 0 0 3px var(--sky)}
-.tp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}.tp>span{font-weight:700;font-size:14px;flex:1 0 100%}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
-.dli{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;text-align:start;padding:8px 12px;cursor:pointer}
-.dli b{font-size:15px;padding-inline-end:34px}.dli span{font-size:13px;color:var(--mut);line-height:1.35}
-.dli em{position:absolute;top:7px;inset-inline-end:8px;font-style:normal;font-size:12px;font-weight:800}
-.dli.on{background:var(--ok);border-color:var(--ok);color:#fff}.dli.on span{color:#e9fff3}
-.wtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.wbtns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}.wbtns .btn{min-width:78px;padding:0 10px}#wPlus{min-height:58px;font-size:22px}
-.calh,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calh{margin-top:8px}.calh b{text-align:center;font-size:12px;color:var(--mut)}
-.cal i{aspect-ratio:1;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:var(--mut)}
-.cal i.c1{background:var(--h1);color:var(--ink)}.cal i.c2{background:var(--h2);color:var(--ink)}.cal i.c3{background:var(--ok);color:#fff}.cal i.cf{background:none}.cal i.now{box-shadow:0 0 0 2px var(--ink)}
-.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-inline:6px 3px}.lg.c1{background:var(--h1)}.lg.c2{background:var(--h2)}.lg.c3{background:var(--ok)}
-.rq{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}.rq>span{font-weight:700;font-size:14px}
-.seg.sm{margin-top:0;background:var(--bg);border:1px solid var(--line)}.seg.sm button{min-height:42px;font-size:13px;font-weight:700;padding:0 3px;line-height:1.2}.seg.sm button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
-.seg.days button{font-size:14px;padding:0 2px}
-.sug{font-size:15px;background:var(--card);border-inline-start:4px solid var(--acc);border-radius:10px;padding:8px 10px;margin:8px 0 0}
-.set.pr input{border-color:var(--acc);border-width:2px}.set.pr span{font-size:16px}
-.swp{border-top:1px dashed var(--line);margin-top:10px;padding-top:4px}
-.swo{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;text-align:start;padding:6px 12px;margin-top:6px;cursor:pointer}
-.swo span{font-size:13px;color:var(--mut)}.swo[aria-pressed=true]{border:2px solid var(--ok)}
-details.skp{margin:12px 0;font-size:14px;color:var(--mut)}details.skp summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-textarea{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px;resize:vertical;margin-top:8px}
-.pop{animation:pop .7s ease}@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
-.sched2 li span.mut{font-size:13px}
-</style>
+<header class="top"><div class="wrap">
+<svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#C2410C"/><g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 25v14"/><path d="M32 28l-10-9M32 28l10-9"/><path d="M32 39l-8 11M32 39l8 11"/></g><circle cx="32" cy="16" r="4.6" fill="#FFFFFF"/></svg>
+<div class="ttl"><h1>AI Coach</h1><p id="sub"></p></div>
+<button class="ib" id="coachBtn" aria-label="Ask the coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></button>
+<button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button>
+</div></header>
 <main class="wrap">
 <section id="v-today" class="view"></section>
-<section id="v-daily" class="view" hidden></section>
-
-<style>
-.seg{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:14px;margin-top:12px}
-.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.phase{background:var(--sky);color:var(--topink);border-radius:14px;padding:12px 14px;margin:12px 0}
-.sech{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:24px 0 4px;padding-top:12px;border-top:2px solid var(--line)}
-.sech h2{margin:0}.sech span{color:var(--mut);font-size:14px;font-weight:700}
-.ex{border:1px solid var(--line);border-radius:18px;padding:12px;margin:14px 0}
-.exh{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:12px;align-items:center}
-.ex h3,.mi h3{margin:4px 0 0}
-.rx{margin:6px 0 0;font-weight:700}
-.tag{display:inline-block;background:var(--acc);color:var(--accink);font-size:13px;font-weight:800;border-radius:8px;padding:1px 8px}
-.cues{margin:10px 0 0;font-size:15px}
-.tip,.note,.last{font-size:14px;background:var(--card);border-radius:10px;padding:8px 10px;margin:8px 0 0}
-.set{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 52px;gap:8px;align-items:center;margin-top:8px}
-.set span{font-weight:800;color:var(--mut);text-align:center}
-.set input{text-align:center;padding:0 6px}
-.ck{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
-.ck[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
-.yt{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);font-weight:700;font-size:14px}
-.mi{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:10px;margin:10px 0}
-.mi .cues{margin:6px 0 0;font-size:14px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.chip{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
-</style>
 <section id="v-train" class="view" hidden></section>
-<section id="v-mob" class="view" hidden></section>
-
-<style>
-.sec{margin-top:20px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.figs div{background:var(--card);border-radius:14px;padding:12px}
-.figs span{font-size:14px;color:var(--mut)}
-#chart{width:100%;min-height:210px}
-#chart svg{display:block;direction:ltr}
-.gl{stroke:var(--line);stroke-width:1}.tl{fill:var(--mut);font-size:12px;font-family:inherit}
-.tg{stroke:var(--acc);stroke-width:2;stroke-dasharray:6 5}.g70{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 4}
-.wl{fill:none;stroke:var(--ink);stroke-width:2.5}.wd{fill:var(--acc)}
-.list{list-style:none;padding:0;margin:8px 0 0}
-.list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;margin:0;border-bottom:1px solid var(--line)}
-.x{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
-table{border-collapse:collapse;width:100%}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
-</style>
+<section id="v-daily" class="view" hidden></section>
+<section id="v-rout" class="view" hidden></section>
 <section id="v-prog" class="view" hidden></section>
-
-<style>
-.ph{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:10px 0 4px}
-.ph i{height:28px;border-radius:6px;background:var(--prop)}
-.ph i.p1{background:var(--sky)}.ph i.p2{background:var(--p2)}.ph i.p3{background:var(--acc)}.ph i.dl{background:var(--line)}.ph i.ts{background:var(--ink)}
-.ph i.now{outline:3px solid var(--ink);outline-offset:2px}
-.sched{list-style:none;padding:0;margin:8px 0 0}
-.sched li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}
-.sched li span{text-align:left}
-.warn{background:var(--acc);color:var(--accink)}
-label.btn{cursor:pointer}
-</style>
-<section id="v-more" class="view" hidden>
-<h2 class="sec">Weekly Schedule</h2>
-<div class="card"><ul class="sched" id="sched"></ul><p class="mut">ده الجدول الأساسي. تقدر تغيّر أي يوم من صفحة Today (Gym أو Football أو Padel أو Rest). لو فاتك يوم جيم، التطبيق بيأجّله لأقرب يوم جيم في نفس الأسبوع. والجيم في أي وقت يناسبك، ولو بالليل خلّص قبل النوم بساعتين على الأقل.</p></div>
-<h2 class="sec">Notifications</h2>
-<div class="card" id="ntf"></div>
-<h2 class="sec">Phases</h2>
-<div class="card"><div class="ph" id="phbar" aria-hidden="true"></div><ul id="phlist"></ul><p class="mut">نفس التمارين طول الـ12 أسبوع عشان تحفظها. اللي بيتغيّر: الأوزان والـ Sets والـ Reps.</p></div>
-<h2 class="sec">Progression Rules</h2>
-<div class="card"><ul>
-<li>لو كمّلت كل الـ Sets لأعلى عدد Reps مكتوب بفورمة نضيفة، زوّد الوزن المرة الجاية: 2.5 kg للجزء العلوي، و5 kg للرجل.</li>
-<li>الـ RIR: سيب 2–3 Reps في الخزان في الـ Foundation، و1–2 بعد كده. متوصلش للـ Failure.</li>
-<li>لو نمت أقل من 6 ساعات أو رجلك تقيلة من الكورة: شيل Set من كل تمرين، ومتزوّدش وزن النهارده.</li>
-<li>أي ألم حاد (مش تعب عضلات) وقّف التمرين ده.</li>
-<li>في التمارين اللي برجل واحدة ابدأ بالرجل الشمال، وخلي الـ Reps زي اليمين بالظبط.</li>
-<li>الـ Plyo والـ Core أساس البرنامج: كل نطة بأقصى قوة ونزول هادي، ولو النطة بقت أضعف وقّف.</li>
-</ul></div>
-<h2 class="sec">Sleep</h2>
-<div class="card"><ul>
-<li>إنت بتنام من 2 لـ 8–9 (6–7 ساعات). الهدف 7–8 ساعات: النوم القليل بيزوّد الجوع ويبطّأ نزول الدهون وبناء العضل.</li>
-<li>ثبّت ميعاد الصحيان، وقدّم النوم ربع ساعة كل أسبوع لحد ما توصل 12:30–1.</li>
-<li>آخر قهوة قبل 5 العصر.</li>
-<li>بعد كورة الاتنين (بتخلص 10): حاول تنام قبل 1. بعد الخميس والجمعة: عادي 2، وعوّض الصبح.</li>
-<li>ساعة قبل النوم: شاور دافي، والموبايل بعيد، والأوضة ضلمة وباردة. ده كمان وقت حلو للـ Mobility Top 5.</li>
-</ul></div>
-<h2 class="sec">Sauna &amp; Steam</h2>
-<div class="card"><ul>
-<li>بعد الجيم مش قبله: Sauna 10–15 دقيقة أو Steam 10 دقايق.</li>
-<li>2–3 مرات في الأسبوع بعد Day A وB وC.</li>
-<li>اشرب نص لتر مية بعدها.</li>
-<li>متدخلش الـ Sauna قبل الكورة في نفس اليوم.</li>
-<li>الوزن اللي بينزل في الـ Sauna مية مش دهون، وبيرجع أول ما تشرب.</li>
-<li>لو دُخت أو صدّعت اخرج على طول.</li>
-</ul></div>
-<h2 class="sec">Football Day</h2>
-<div class="card"><ul>
-<li>Warm-up 10 دقايق قبل الماتش: جري خفيف، Hip Openers، High Knees، Butt Kicks، جري جانبي، و3 Sprints قصيرة سرعتها بتزيد.</li>
-<li>بعده: 5 دقايق مشي و Stretch خفيف، ومية بأملاح، ونوم.</li>
-<li>الخميس والجمعة ورا بعض: الجمعة الصبح Mobility بس.</li>
-</ul></div>
-<h2 class="sec">Cycling</h2>
-<div class="card"><ul><li>أسهل طريقة ترجع بيها: روح الجيم بالعجلة.</li><li>ولو عايز تزوّد: Ride هادي 30–40 دقيقة مرة في الأسبوع في يوم راحة.</li></ul></div>
-<h2 class="sec">Settings</h2>
-<div class="card">
-<label for="startD"><b>Start Date</b></label><input id="startD" type="date">
-<p class="mut">بياناتك بتتحفظ على الموبايل ده بس. نزّل Backup كل أسبوع عشان لو مسحت المتصفح.</p>
-<div class="row"><button class="btn" id="exp">نزّل Backup</button><button class="btn alt" id="cpy">انسخ البيانات</button></div>
-<div class="row"><label class="btn alt" for="imp" tabindex="0">رجّع من Backup</label><input id="imp" type="file" accept="application/json,.json" hidden></div>
-<div class="row"><button class="btn alt" id="rst">امسح كل البيانات</button></div>
-</div>
-</section>
+<section id="v-more" class="view" hidden></section>
 </main>
-
-<style>
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:9;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs button{min-height:60px;border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:0 1px}
-.tabs button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
-#toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:12;max-width:90vw;text-align:center}
-#toast.on{opacity:1}
-#tmr{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:11;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 14px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
-#tmr[hidden]{display:none}
-#tmr b{font-size:30px;font-variant-numeric:tabular-nums;direction:ltr}
-#tmr span{flex:1;font-weight:700}
-#tmr button{min-height:44px;border:0;border-radius:10px;background:var(--acc);color:var(--accink);font:inherit;font-weight:800;padding:0 14px;cursor:pointer}#tmr #tmrP{background:var(--bg);color:var(--ink)}
-</style>
-<nav class="tabs" id="tabs" aria-label="الأقسام">
-<button data-t="today">Today</button><button data-t="daily">Daily</button><button data-t="train">Workout</button><button data-t="mob">Mobility</button><button data-t="prog">Progress</button><button data-t="more">More</button>
-</nav>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
 <div id="tmr" hidden role="timer"><b id="tmrT">0:30</b><span id="tmrL" dir="auto"></span><button id="tmrP">+30s</button><button id="tmrX">Stop</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<noscript><p class="wrap">التطبيق محتاج JavaScript يشتغل. افتحه بمتصفح Chrome.</p></noscript>
-
+<noscript><p class="wrap">AI Coach needs JavaScript. Open it in Chrome.</p></noscript>
 <script>

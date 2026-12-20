@@ -1,5 +1,5 @@
 /* ================= animation engine ================= */
-const G=158,R=Math.PI/180,L={t:38,n:5,r:8,ua:23,fa:21,th:33,sh:33,ft:10};
+const G=158,R=Math.PI/180,LN={t:38,n:5,r:8,ua:23,fa:21,th:33,sh:33,ft:10};
 const ld=(a,l)=>[Math.sin(a*R)*l,Math.cos(a*R)*l];
 const td=(a,l)=>[Math.sin(a*R)*l,-Math.cos(a*R)*l];
 const ad=(a,b)=>[a[0]+b[0],a[1]+b[1]];
@@ -8,10 +8,10 @@ function full(k){const p=Object.assign({t:0,th:0,sh:0,ua:0,fa:0,ft:90,cv:0},k);
  if(p.th2==null)p.th2=p.th;if(p.sh2==null)p.sh2=p.sh;if(p.ft2==null)p.ft2=p.ft;if(p.ua2==null)p.ua2=p.ua;if(p.fa2==null)p.fa2=p.fa;
  if(p.ar){p.ua-=p.t;p.fa-=p.t;p.ua2-=p.t;p.fa2-=p.t}
  if(p.hd==null)p.hd=p.t;return p}
-function rel(p){const o={h:[0,0]};o.s=td(p.t,L.t);o.n=ad(o.s,td(p.hd,L.n));o.hd=ad(o.s,td(p.hd,L.n+L.r));
- o.k1=ld(p.th,L.th);o.a1=ad(o.k1,ld(p.sh,L.sh));o.t1=ad(o.a1,ld(p.ft,L.ft));
- o.k2=ld(p.th2,L.th);o.a2=ad(o.k2,ld(p.sh2,L.sh));o.t2=ad(o.a2,ld(p.ft2,L.ft));
- o.e1=ad(o.s,ld(p.ua,L.ua));o.w1=ad(o.e1,ld(p.fa,L.fa));o.e2=ad(o.s,ld(p.ua2,L.ua));o.w2=ad(o.e2,ld(p.fa2,L.fa));return o}
+function rel(p){const o={h:[0,0]};o.s=td(p.t,LN.t);o.n=ad(o.s,td(p.hd,LN.n));o.hd=ad(o.s,td(p.hd,LN.n+LN.r));
+ o.k1=ld(p.th,LN.th);o.a1=ad(o.k1,ld(p.sh,LN.sh));o.t1=ad(o.a1,ld(p.ft,LN.ft));
+ o.k2=ld(p.th2,LN.th);o.a2=ad(o.k2,ld(p.sh2,LN.sh));o.t2=ad(o.a2,ld(p.ft2,LN.ft));
+ o.e1=ad(o.s,ld(p.ua,LN.ua));o.w1=ad(o.e1,ld(p.fa,LN.fa));o.e2=ad(o.s,ld(p.ua2,LN.ua));o.w2=ad(o.e2,ld(p.fa2,LN.fa));return o}
 const JM={hip:'h',ankle:'a1',ankle2:'a2',toe:'t1',toe2:'t2',knee:'k1',knee2:'k2',wrist:'w1',wrist2:'w2',shoulder:'s'};
 const hipAt=(o,an)=>{const j=o[JM[an[0]]];return[an[1]-j[0],an[2]-j[1]]};
 
@@ -77,7 +77,8 @@ hyper:[0,(c,q)=>{c.strokeStyle=CS.prop;c.lineWidth=7;ln(c,q[1],q[2],q[3],q[4]);c
 shinpad:[0,(c,q,P)=>{const k=P('k1');c.fillStyle=CS.prop;rr(c,k[0]-34,k[1]+3,38,6,3);c.fill();c.strokeStyle=CS.prop;c.lineWidth=3;ln(c,k[0]-15,k[1]+9,k[0]-15,G)}],
 apad:[1,(c,q,P)=>{const k=P('k1'),a=P('a1'),dx=a[0]-k[0],dy=a[1]-k[1],l=Math.hypot(dx,dy)||1,u=[dx/l,dy/l],po=[-u[1],u[0]],m=[a[0]-u[0]*5+po[0]*6,a[1]-u[1]*5+po[1]*6];c.strokeStyle=CS.prop;c.lineWidth=8;ln(c,m[0]-u[0]*6,m[1]-u[1]*6,m[0]+u[0]*5,m[1]+u[1]*5)}],
 ipad:[0,(c,q)=>{c.strokeStyle=CS.prop;c.lineWidth=6;ln(c,q[1],q[2],q[3],q[4]);c.lineWidth=3;const mx=(q[1]+q[3])/2,my=(q[2]+q[4])/2;ln(c,mx,my,mx,G);ln(c,mx-16,G-1,mx+16,G-1)}],
-dbtoe:[1,(c,q,P)=>{const t=P('t1'),a=P('a1');dumb(c,[(t[0]+a[0])/2+1,(t[1]+a[1])/2-5])}]
+dbtoe:[1,(c,q,P)=>{const t=P('t1'),a=P('a1');dumb(c,[(t[0]+a[0])/2+1,(t[1]+a[1])/2-5])}],
+kband:[1,(c,q,P)=>{const k=P('k1');c.strokeStyle=CS.acc;c.lineWidth=2.5;ln(c,k[0]-2,k[1]+1,q[1],q[2])}]
 };
 function props(c,list,P,fg){if(!list)return;for(const q of list){const f=PR[q[0]];if(f&&f[0]===fg)f[1](c,q,P)}}
 function drawSide(c,A,X){const P=n=>[X.H[0]+X.o[n][0],X.H[1]+X.o[n][1]];
@@ -87,7 +88,7 @@ function drawSide(c,A,X){const P=n=>[X.H[0]+X.o[n][0],X.H[1]+X.o[n][1]];
  c.globalAlpha=1;
  if(X.cv){const H=P('h'),Sh=P('s'),dx=Sh[0]-H[0],dy=Sh[1]-H[1],l=Math.hypot(dx,dy)||1;c.beginPath();c.moveTo(H[0],H[1]);c.quadraticCurveTo((H[0]+Sh[0])/2+dy/l*X.cv*2,(H[1]+Sh[1])/2-dx/l*X.cv*2,Sh[0],Sh[1]);c.stroke();pl(c,[P('s'),P('n')])}
  else pl(c,[P('h'),P('s'),P('n')]);
- const hd=P('hd');c.beginPath();c.arc(hd[0],hd[1],L.r,0,7);c.fillStyle=CS.bg;c.fill();c.lineWidth=3.6;c.stroke();
+ const hd=P('hd');c.beginPath();c.arc(hd[0],hd[1],LN.r,0,7);c.fillStyle=CS.bg;c.fill();c.lineWidth=3.6;c.stroke();
  c.lineWidth=4.4;pl(c,[P('h'),P('k1'),P('a1'),P('t1')]);pl(c,[P('s'),P('e1'),P('w1')]);
  props(c,A.pr,P,1)}
 function drawFront(c,A,p){const sit=!!A.sit,seat=!!A.seat,cx=120+p.ox,oy=p.oy,hipY=(sit?128:seat?114:92)+oy,shY=(sit?96:seat?78:58)+oy,hdY=(sit?80:seat?62:42)+oy,pr=A.pr||[];
