@@ -1,6 +1,6 @@
-const C='aicoach-v6';
+const C='aicoach-v7';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png','./icon-maskable-512.png','./badge-96.png',
- './img/youtube.png','./img/github.png','./fonts/plex-arabic-400.woff2','./fonts/plex-arabic-600.woff2','./fonts/plex-arabic-700.woff2','./fonts/plex-latin-400.woff2','./fonts/plex-latin-600.woff2','./fonts/plex-latin-700.woff2'];
+ './img/youtube.png','./img/github.png','./img/claude.png','./fonts/plex-arabic-400.woff2','./fonts/plex-arabic-600.woff2','./fonts/plex-arabic-700.woff2','./fonts/plex-latin-400.woff2','./fonts/plex-latin-600.woff2','./fonts/plex-latin-700.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
